@@ -1,21 +1,11 @@
-import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Menu, ArrowRight, HelpCircle, Moon, Sun } from "lucide-react";
+import { Menu, ArrowRight, HelpCircle } from "lucide-react";
 import capyBotIcon from "@assets/generated_images/CapyBot_mascot_icon_e2b8aa5c.png";
 
 export default function Dashboard() {
-  const [isDark, setIsDark] = useState(false);
   const [, setLocation] = useLocation();
-
-  const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    localStorage.setItem("theme", newTheme ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", newTheme);
-    console.log(`Theme switched to: ${newTheme ? "dark" : "light"}`);
-  };
 
   const handleChatClick = () => {
     console.log("Chat with CapyBot clicked!");
@@ -47,29 +37,17 @@ export default function Dashboard() {
           <Menu className="h-6 w-6" />
         </Button>
 
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={toggleTheme}
-            className="w-10 h-10"
-            data-testid="button-theme-toggle"
-          >
-            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
-          
-          <Card className="px-4 py-2" data-testid="card-user-profile">
-            <CardContent className="flex items-center gap-3 p-0">
-              <div className="w-10 h-10 bg-green-400 rounded-full flex items-center justify-center">
-                <div className="w-6 h-6 bg-green-600 rounded-full"></div>
-              </div>
-              <div>
-                <p className="font-semibold text-sm" data-testid="text-username">Name</p>
-                <p className="text-xs text-muted-foreground" data-testid="text-user-handle">@user123</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <Card className="px-4 py-2" data-testid="card-user-profile">
+          <CardContent className="flex items-center gap-3 p-0">
+            <div className="w-10 h-10 bg-green-400 rounded-full flex items-center justify-center">
+              <div className="w-6 h-6 bg-green-600 rounded-full"></div>
+            </div>
+            <div>
+              <p className="font-semibold text-sm" data-testid="text-username">Name</p>
+              <p className="text-xs text-muted-foreground" data-testid="text-user-handle">@user123</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Main Content */}
