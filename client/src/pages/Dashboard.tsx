@@ -54,7 +54,7 @@ export default function Dashboard() {
       <div className="px-6 pb-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {/* Left Column - Score Display */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             <Card className="p-8 text-center bg-white rounded-3xl shadow-lg" data-testid="card-score-display">
               <CardContent className="p-0">
                 <p className="text-orange-400 text-lg mb-4" data-testid="text-learning-header">Based on your learning:</p>
@@ -73,8 +73,12 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
 
-                {/* Chat with CapyBot Button */}
+            {/* Chat with CapyBot Section */}
+            <Card className="p-8 text-center bg-white rounded-3xl shadow-lg" data-testid="card-chat-section">
+              <CardContent className="p-0">
                 <Button
                   onClick={handleChatClick}
                   className="w-full max-w-md mx-auto bg-transparent hover:bg-green-50 text-gray-700 border-0 p-8 rounded-3xl"
