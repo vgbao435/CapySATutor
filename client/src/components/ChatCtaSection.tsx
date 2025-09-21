@@ -8,22 +8,22 @@ interface ChatCtaSectionProps {
 
 export function ChatCtaSection({ onChatClick }: ChatCtaSectionProps) {
   return (
-    <Card className="p-8 text-center bg-white rounded-3xl shadow-lg" data-testid="card-chat-section">
+    <Card className="p-10 text-center bg-[hsl(var(--capybot-card-bg))] rounded-[var(--capybot-radius-large)] shadow-md" data-testid="card-chat-section">
       <CardContent className="p-0">
         <Button
           onClick={onChatClick}
-          className="w-full max-w-md mx-auto bg-transparent hover:bg-green-50 text-gray-700 border-0 p-8 rounded-3xl"
+          className="w-full max-w-md mx-auto bg-transparent text-[hsl(var(--capybot-text-primary))] border-0 p-6 rounded-[var(--capybot-radius-large)]"
           data-testid="button-chat-capybot"
         >
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-16 h-16 bg-[hsl(var(--capybot-green))] rounded-full flex items-center justify-center">
+          <div className="flex flex-col items-center gap-6">
+            <div className="w-20 h-20 bg-[hsl(var(--capybot-green))] rounded-full flex items-center justify-center">
               <img 
                 src={capyBotIcon} 
                 alt="CapyBot" 
-                className="w-12 h-12 rounded-full"
+                className="w-14 h-14 rounded-full"
               />
             </div>
-            <span className="text-lg font-medium">Chat with CapyBot!</span>
+            <span className="text-xl font-semibold">Chat with CapyBot!</span>
           </div>
         </Button>
       </CardContent>

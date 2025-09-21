@@ -8,7 +8,7 @@ export function HeaderBar() {
       <Button 
         variant="ghost" 
         size="icon" 
-        className="w-12 h-12 rounded-full bg-[hsl(var(--capybot-orange))] hover:bg-[hsl(var(--capybot-orange))]/90 text-white"
+        className="w-12 h-12 rounded-full bg-[hsl(var(--capybot-orange))] text-white"
         data-testid="button-menu"
       >
         <Menu className="h-6 w-6" />

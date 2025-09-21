@@ -7,7 +7,7 @@ export function HelpFab() {
       <Button
         variant="ghost"
         size="icon"
-        className="w-12 h-12 rounded-full bg-white hover:bg-gray-100 shadow-lg"
+        className="w-12 h-12 rounded-full bg-[hsl(var(--capybot-help-bg))] shadow-lg"
         data-testid="button-help"
         onClick={() => console.log("Help clicked!")}
       >

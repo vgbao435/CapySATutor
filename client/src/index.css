@@ -77,12 +77,16 @@
   --chart-5: 190 75% 55%;
 
   /* CapyBot Design System Colors */
-  --capybot-bg: 35 27% 83%;        /* #E8D5B7 - warm beige background */
-  --capybot-orange: 25 95% 53%;     /* orange hamburger menu */
-  --capybot-green: 142 69% 58%;     /* green action buttons and avatar */
+  --capybot-bg: 35 27% 83%;           /* #E8D5B7 - warm beige background */
+  --capybot-orange: 25 95% 53%;       /* orange hamburger menu */
+  --capybot-green: 142 69% 58%;       /* green action buttons and avatar */
   --capybot-green-light: 142 40% 85%; /* light green button backgrounds */
-  --capybot-brown: 35 70% 25%;      /* dark brown for scores */
-  --capybot-orange-text: 25 95% 53%; /* orange text */
+  --capybot-brown: 35 70% 25%;        /* dark brown for scores */
+  --capybot-orange-text: 25 95% 53%;  /* orange text */
+  --capybot-text-primary: 220 15% 25%; /* primary text color */
+  --capybot-card-bg: 0 0% 100%;       /* white card backgrounds */
+  --capybot-help-bg: 0 0% 100%;       /* white help button background */
+  --capybot-radius-large: 2rem;       /* consistent large radius for cards and buttons */
 
   --font-sans: Inter, sans-serif;
   --font-serif: Georgia, serif;
