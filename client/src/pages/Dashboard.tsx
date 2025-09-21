@@ -3,6 +3,7 @@ import { HeaderBar } from "@/components/HeaderBar";
 import { ScoreCard } from "@/components/ScoreCard";
 import { ChatCtaSection } from "@/components/ChatCtaSection";
 import { ActionList } from "@/components/ActionList";
+import { UserProfile } from "@/components/UserProfile";
 import { HelpFab } from "@/components/HelpFab";
 
 export default function Dashboard() {
@@ -38,8 +39,9 @@ export default function Dashboard() {
             <ChatCtaSection onChatClick={handleChatClick} />
           </div>
 
-          {/* Right Column - Action Items */}
+          {/* Right Column - User Profile & Action Items */}
           <div>
+            <UserProfile />
             <ActionList 
               onPracticeClick={handlePracticeClick}
               onReviewClick={handleReviewClick}
