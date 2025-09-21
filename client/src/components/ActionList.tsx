@@ -16,7 +16,7 @@ export function ActionList({ onPracticeClick, onReviewClick, onFullTestClick }: 
         className="w-full justify-between px-8 py-7 h-auto bg-[hsl(var(--capybot-green-light))] text-[hsl(var(--capybot-green))] rounded-[var(--capybot-radius-large)] shadow-sm"
         data-testid="button-practice-english"
       >
-        <span className="font-semibold text-lg">Practice 15 English questions</span>
+        <span className="font-semibold text-lg">Practice English questions</span>
         <ArrowRight className="h-6 w-6" />
       </Button>
 
@@ -26,7 +26,7 @@ export function ActionList({ onPracticeClick, onReviewClick, onFullTestClick }: 
         className="w-full justify-between px-8 py-7 h-auto bg-[hsl(var(--capybot-green-light))] text-[hsl(var(--capybot-green))] rounded-[var(--capybot-radius-large)] shadow-sm"
         data-testid="button-review-wrong"
       >
-        <span className="font-semibold text-lg">Review 5 wrong answers</span>
+        <span className="font-semibold text-lg">Review wrong answers</span>
         <ArrowRight className="h-6 w-6" />
       </Button>
 
