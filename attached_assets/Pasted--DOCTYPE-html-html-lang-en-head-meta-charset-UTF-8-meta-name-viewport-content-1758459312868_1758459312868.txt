@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #808080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .mobile-container {
+            width: 280px;
+            height: 600px;
+            background-color: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .menu {
+            padding: 30px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .menu-item {
+            padding: 18px 0;
+            text-align: center;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .menu-item.active {
+            background-color: #ff8b6b;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 139, 107, 0.4);
+        }
+        
+        .menu-item.inactive {
+            background-color: #fff5e6;
+            color: #ff8b6b;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        
+        .menu-item.active:hover {
+            box-shadow: 0 6px 18px rgba(255, 139, 107, 0.6);
+        }
+        
+        .chevron {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .chevron.visible {
+            color: #b19cd9;
+        }
+        
+        @media (max-width: 320px) {
+            .mobile-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="menu">
+            <div class="menu-item active">
+                <div class="chevron visible">❮❯</div>
+                Home
+            </div>
+            
+            <div class="menu-item inactive">
+                Practice Mode
+            </div>
+            
+            <div class="menu-item inactive">
+                Review Mode
+            </div>
+            
+            <div class="menu-item inactive">
+                Full Length Practice
+            </div>
+            
+            <div class="menu-item inactive">
+                Game Mode
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add click functionality to menu items
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                menuItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.classList.add('inactive');
+                });
+                
+                // Add active class to clicked item
+                this.classList.remove('inactive');
+                this.classList.add('active');
+                
+                // Optional: Log which item was clicked
+                console.log('Selected:', this.textContent.trim());
+            });
+        });
+    </script>
+</body>
+</html>
