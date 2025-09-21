@@ -104,7 +104,7 @@ export default function Dashboard() {
             <Button
               onClick={handlePracticeClick}
               variant="ghost"
-              className="w-full justify-between p-6 h-auto bg-green-100 hover:bg-green-200 text-green-700 rounded-2xl"
+              className="w-full justify-between p-6 h-auto bg-[hsl(var(--capybot-green-light))] hover:bg-[hsl(var(--capybot-green-light))]/80 text-[hsl(var(--capybot-green))] rounded-2xl"
               data-testid="button-practice-english"
             >
               <span className="font-medium">Practice 15 English questions</span>
@@ -114,7 +114,7 @@ export default function Dashboard() {
             <Button
               onClick={handleReviewClick}
               variant="ghost"
-              className="w-full justify-between p-6 h-auto bg-green-100 hover:bg-green-200 text-green-700 rounded-2xl"
+              className="w-full justify-between p-6 h-auto bg-[hsl(var(--capybot-green-light))] hover:bg-[hsl(var(--capybot-green-light))]/80 text-[hsl(var(--capybot-green))] rounded-2xl"
               data-testid="button-review-wrong"
             >
               <span className="font-medium">Review 5 wrong answers</span>
@@ -124,7 +124,7 @@ export default function Dashboard() {
             <Button
               onClick={handleFullTestClick}
               variant="ghost"
-              className="w-full justify-between p-6 h-auto bg-green-100 hover:bg-green-200 text-green-700 rounded-2xl"
+              className="w-full justify-between p-6 h-auto bg-[hsl(var(--capybot-green-light))] hover:bg-[hsl(var(--capybot-green-light))]/80 text-[hsl(var(--capybot-green))] rounded-2xl"
               data-testid="button-full-test"
             >
               <span className="font-medium">Complete a full length test</span>
