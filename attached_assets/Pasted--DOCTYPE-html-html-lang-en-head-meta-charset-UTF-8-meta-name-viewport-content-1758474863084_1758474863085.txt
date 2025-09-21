@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #808080;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: #f8f8f8;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item {
+            padding: 20px 25px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 0;
+            margin: 8px 15px;
+            border-radius: 25px;
+        }
+        
+        .menu-item.inactive {
+            background-color: #fff5e6;
+            color: #ff8b6b;
+        }
+        
+        .menu-item.active {
+            background-color: #ff8b6b;
+            color: white;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            flex: 1;
+            background: linear-gradient(135deg, #f5f1e8 0%, #ede4d3 100%);
+            padding: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hamburger-menu {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 45px;
+            height: 45px;
+            background: #ff8b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .hamburger-menu::before {
+            content: '☰';
+            color: white;
+            font-size: 16px;
+        }
+        
+        .page-title {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 20px;
+            font-weight: 400;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+        
+        .content-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .subject-cards {
+            display: flex;
+            gap: 120px;
+            align-items: center;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            width: 220px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+        }
+        
+        .math-icons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 25px;
+            justify-items: center;
+        }
+        
+        .math-icon {
+            width: 50px;
+            height: 50px;
+            background: #9cb88d;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .reading-icon {
+            width: 100px;
+            height: 70px;
+            background: #9cb88d;
+            border-radius: 12px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .reading-lines {
+            position: absolute;
+        }
+        
+        .reading-lines::before {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 6px;
+            background: white;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+        
+        .reading-lines::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 6px;
+            background: white;
+            border-radius: 3px;
+        }
+        
+        .subject-title {
+            color: #9cb88d;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .help-button {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            color: #999;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .help-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 10px 0;
+            }
+            
+            .menu-item {
+                min-width: 130px;
+                margin: 0 8px;
+                padding: 15px 20px;
+            }
+            
+            .subject-cards {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="menu-item inactive">Home</div>
+            <div class="menu-item active">Practice Mode</div>
+            <div class="menu-item inactive">Review Mode</div>
+            <div class="menu-item inactive">Full Length Practice</div>
+            <div class="menu-item inactive">Game Mode</div>
+        </div>
+        
+        <div class="main-content">
+            <div class="hamburger-menu"></div>
+            
+            <div class="page-title">practice</div>
+            
+            <div class="content-area">
+                <div class="subject-cards">
+                    <div class="subject-card" id="math-card">
+                        <div class="math-icons">
+                            <div class="math-icon">+</div>
+                            <div class="math-icon">−</div>
+                            <div class="math-icon">×</div>
+                            <div class="math-icon">=</div>
+                        </div>
+                        <div class="subject-title">Math</div>
+                    </div>
+                    
+                    <div class="subject-card" id="reading-card">
+                        <div class="reading-icon">
+                            <div class="reading-lines"></div>
+                        </div>
+                        <div class="subject-title">Reading<br>&<br>Writing</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-button">?</div>
+        </div>
+    </div>
+    
+    <script>
+        // Add click functionality to menu items
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.classList.add('inactive');
+                });
+                
+                this.classList.remove('inactive');
+                this.classList.add('active');
+                
+                console.log('Selected menu:', this.textContent.trim());
+            });
+        });
+        
+        // Add click functionality to subject cards
+        const mathCard = document.getElementById('math-card');
+        const readingCard = document.getElementById('reading-card');
+        
+        mathCard.addEventListener('click', function() {
+            alert('Starting Math Practice!');
+            console.log('Math practice selected');
+        });
+        
+        readingCard.addEventListener('click', function() {
+            alert('Starting Reading & Writing Practice!');
+            console.log('Reading & Writing practice selected');
+        });
+        
+        // Help button functionality
+        const helpButton = document.querySelector('.help-button');
+        helpButton.addEventListener('click', function() {
+            alert('Help: Choose Math or Reading & Writing to start practicing!');
+        });
+    </script>
+</body>
+</html>
