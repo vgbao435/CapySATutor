@@ -74,10 +74,10 @@ export default function Game() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-500 to-gray-600 p-5">
-      <div className="bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 rounded-2xl p-8 max-w-7xl mx-auto min-h-[calc(100vh-2.5rem)] relative">
-        {/* 3-Column Grid Layout */}
-        <div className="grid grid-cols-[250px_1fr_300px] gap-8 h-full lg:grid-cols-1 lg:gap-5">
+    <div className="min-h-screen bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 p-5">
+      <div className="bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 rounded-2xl max-w-7xl mx-auto min-h-[calc(100vh-2.5rem)] relative">
+        {/* Layout Container */}
+        <div className="grid grid-cols-[200px_1fr_280px] gap-8 h-full p-8 lg:grid-cols-1 lg:gap-6 lg:p-6">
           
           {/* Left Sidebar - Navigation */}
           <div className="flex flex-col gap-4 lg:flex-row lg:overflow-x-auto lg:gap-3">
@@ -87,12 +87,11 @@ export default function Game() {
                 <Link key={item.path} href={item.path}>
                   <div
                     className={`
-                      px-6 py-5 text-center rounded-[25px] text-base font-medium cursor-pointer transition-all duration-300
-                      hover:transform hover:-translate-y-1 hover:shadow-md
-                      lg:min-w-[140px] lg:px-5 lg:py-4 lg:text-sm
+                      px-8 py-4 text-center rounded-[25px] text-base font-medium cursor-pointer transition-all duration-300
+                      lg:min-w-[140px] lg:px-5 lg:py-3 lg:text-sm
                       ${isActive 
-                        ? 'bg-[hsl(var(--capybot-orange))] text-white shadow-lg shadow-[hsl(var(--capybot-orange))]/40' 
-                        : 'bg-[hsl(var(--capybot-orange))]/10 text-[hsl(var(--capybot-orange))]'
+                        ? 'bg-[hsl(var(--capybot-orange))] text-white' 
+                        : 'bg-[hsl(var(--capybot-orange))]/15 text-[hsl(var(--capybot-orange))]'
                       }
                     `}
                     data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
@@ -105,21 +104,22 @@ export default function Game() {
           </div>
 
           {/* Main Content */}
-          <div className="flex flex-col items-center justify-center text-center px-5 py-10">
-            <h1 className="text-[hsl(var(--capybot-orange))] text-4xl font-semibold mb-10 lg:text-3xl" data-testid="text-welcome-title">
+          <div className="flex flex-col items-center justify-start pt-16 px-8">
+            <h1 className="text-[hsl(var(--capybot-orange))] text-5xl font-semibold mb-16 lg:text-4xl lg:mb-12" data-testid="text-welcome-title">
               Welcome to Capybara Bakery!
             </h1>
             
-            <div className="flex items-center gap-10 mb-16 lg:flex-col lg:gap-5">
+            <div className="flex items-center gap-16 mb-24 lg:flex-col lg:gap-8 lg:mb-16">
               <Button
                 onClick={handlePlay}
                 disabled={isPlaying}
+                size="lg"
                 className={`
-                  rounded-[25px] px-12 py-5 text-xl font-semibold transition-all duration-300
-                  hover:transform hover:-translate-y-1 hover:shadow-lg lg:px-10 lg:py-4 lg:text-lg
+                  rounded-[25px] px-16 py-4 text-xl font-semibold
+                  lg:px-12 lg:py-3 lg:text-lg
                   ${isPlaying 
                     ? 'bg-gray-400 cursor-not-allowed' 
-                    : 'bg-[hsl(var(--capybot-orange))] hover:bg-[hsl(var(--capybot-orange))]/90 shadow-md shadow-[hsl(var(--capybot-orange))]/30'
+                    : 'bg-[hsl(var(--capybot-orange))]'
                   }
                 `}
                 data-testid="button-play-game"
@@ -129,7 +129,7 @@ export default function Game() {
               
               <button
                 onClick={handleStore}
-                className="text-[hsl(var(--capybot-orange))] text-xl font-medium hover:transform hover:-translate-y-1 hover:text-shadow transition-all duration-300 lg:text-lg"
+                className="text-[hsl(var(--capybot-orange))] text-xl font-medium lg:text-lg"
                 data-testid="button-store-link"
               >
                 Store
@@ -137,21 +137,21 @@ export default function Game() {
             </div>
             
             {/* Progress Section */}
-            <Card className="bg-white rounded-[20px] p-8 shadow-lg w-full max-w-2xl">
-              <div className="text-[hsl(var(--capybot-green))] text-lg font-medium mb-6 text-left" data-testid="text-question-counter">
+            <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-2xl">
+              <div className="text-[hsl(var(--capybot-green))] text-lg font-medium mb-8 text-left" data-testid="text-question-counter">
                 Question 1/5
               </div>
               
-              <div className="flex justify-between items-center gap-4 md:flex-wrap md:justify-center">
+              <div className="flex justify-between items-center gap-6 md:flex-wrap md:justify-center">
                 {layers.map((layer) => (
-                  <div key={layer.id} className="flex flex-col items-center gap-3" data-testid={`layer-${layer.id}`}>
+                  <div key={layer.id} className="flex flex-col items-center gap-4" data-testid={`layer-${layer.id}`}>
                     <div 
                       className={`
-                        w-16 h-16 rounded-full flex items-center justify-center text-white font-bold
-                        md:w-12 md:h-12
+                        w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-lg
+                        md:w-14 md:h-14
                         ${layer.status === 'active' 
-                          ? 'bg-[hsl(var(--capybot-orange))] shadow-lg shadow-[hsl(var(--capybot-orange))]/40' 
-                          : 'bg-[#f4d19b]'
+                          ? 'bg-[hsl(var(--capybot-orange))]' 
+                          : 'bg-[#e8d5b7]'
                         }
                       `}
                     >
@@ -167,36 +167,37 @@ export default function Game() {
           </div>
 
           {/* Right Profile Section */}
-          <div className="lg:order-first">
-            <Card className="bg-white rounded-[20px] p-6 shadow-lg text-center h-fit">
-              <div className="w-20 h-20 bg-[hsl(var(--capybot-green))] rounded-full mx-auto mb-5" data-testid="profile-avatar"></div>
-              <div className="text-gray-800 text-xl font-semibold mb-1" data-testid="text-profile-name">Capybara Name</div>
-              <div className="text-gray-500 text-sm mb-6" data-testid="text-profile-level">Current Level</div>
-              
-              <div className="space-y-4">
+          <div className="flex flex-col items-center pt-16 lg:order-first lg:pt-8">
+            <div className="w-24 h-24 bg-[hsl(var(--capybot-green))] rounded-full mb-6" data-testid="profile-avatar"></div>
+            <div className="text-gray-800 text-xl font-semibold mb-2" data-testid="text-profile-name">Capybara Name</div>
+            <div className="text-gray-400 text-sm mb-8" data-testid="text-profile-level">Current Level</div>
+            
+            <Card className="bg-white rounded-[20px] p-6 shadow-sm w-full">
+              <div className="space-y-5">
                 <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--capybot-orange))] text-sm font-medium">Current Balance:</span>
-                  <span className="text-gray-800 text-2xl font-semibold" data-testid="text-balance">${stats.balance}</span>
+                  <span className="text-gray-400 text-sm">Current Balance:</span>
+                  <span className="text-gray-800 text-2xl font-bold" data-testid="text-balance">${stats.balance}</span>
                 </div>
                 
-                <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--capybot-orange))] text-sm font-medium">Baker Stats:</span>
-                  <span className="text-gray-800 text-base font-semibold"></span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--capybot-orange))] text-sm font-medium">Reputation</span>
-                  <span className="text-gray-800 text-base font-semibold" data-testid="text-reputation">{stats.reputation}%</span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--capybot-orange))] text-sm font-medium">Orders Today</span>
-                  <span className="text-gray-800 text-base font-semibold" data-testid="text-orders-today">{stats.ordersToday}</span>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--capybot-orange))] text-sm font-medium">Perfect Pastries</span>
-                  <span className="text-gray-800 text-base font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</span>
+                <div className="pt-2">
+                  <div className="text-gray-400 text-sm mb-4">Baker Stats:</div>
+                  
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400 text-sm">Reputation</span>
+                      <span className="text-gray-800 text-base font-semibold" data-testid="text-reputation">{stats.reputation}%</span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400 text-sm">Orders Today</span>
+                      <span className="text-gray-800 text-base font-semibold" data-testid="text-orders-today">{stats.ordersToday}</span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400 text-sm">Perfect Pastries</span>
+                      <span className="text-gray-800 text-base font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </Card>
@@ -208,7 +209,7 @@ export default function Game() {
           onClick={handleHelp}
           variant="ghost"
           size="icon"
-          className="absolute bottom-8 right-8 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
+          className="absolute bottom-8 right-8 w-12 h-12 bg-white rounded-full shadow-sm text-gray-400 hover:text-gray-600 transition-colors"
           data-testid="button-help-game"
         >
           <HelpCircle className="h-5 w-5" />
