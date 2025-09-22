@@ -37,31 +37,9 @@ export default function Practice() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      {/* Sidebar */}
-      <div className="w-[250px] bg-gray-50 flex flex-col p-0">
-        {menuItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => handleMenuClick(item.path)}
-            className={`
-              mx-4 my-2 py-5 px-6 text-center text-base font-medium cursor-pointer
-              transition-all duration-300 ease-in-out rounded-[25px]
-              hover:transform hover:-translate-y-0.5 hover:shadow-md hover:shadow-black/10
-              ${item.isActive
-                ? 'bg-[hsl(var(--capybot-orange))] text-white'
-                : 'bg-[hsl(var(--capybot-orange))]/10 text-[hsl(var(--capybot-orange))]'
-              }
-            `}
-            data-testid={`sidebar-menu-${item.id}`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
+    <div className="h-screen overflow-hidden">
       {/* Main Content */}
-      <div className="flex-1 bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/80 relative flex flex-col">
+      <div className="w-full h-full bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/80 relative flex flex-col">
         {/* Hamburger Menu */}
         <div className="absolute top-6 left-6 z-10">
           <MobileMenu 
