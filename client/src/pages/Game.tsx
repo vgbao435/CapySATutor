@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HelpCircle } from "lucide-react";
+import { MobileMenu } from "@/components/MobileMenu";
+import { Menu, HelpCircle } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
 const navigationItems = [
@@ -76,6 +77,22 @@ export default function Game() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 p-5">
       <div className="bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 rounded-2xl max-w-7xl mx-auto min-h-[calc(100vh-2.5rem)] relative">
+        {/* Hamburger Menu */}
+        <div className="absolute top-8 left-8 z-50 lg:hidden">
+          <MobileMenu 
+            trigger={
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="w-12 h-12 rounded-full bg-[hsl(var(--capybot-orange))] text-white hover:bg-[hsl(var(--capybot-orange))]/90 hover:scale-105 transition-transform"
+                data-testid="button-hamburger-game"
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
+            }
+          />
+        </div>
+
         {/* Layout Container */}
         <div className="grid grid-cols-[200px_1fr_280px] gap-8 h-full p-8 lg:grid-cols-1 lg:gap-6 lg:p-6">
           
