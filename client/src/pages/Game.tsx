@@ -77,8 +77,8 @@ export default function Game() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 p-5">
       <div className="bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 rounded-2xl max-w-7xl mx-auto min-h-[calc(100vh-2.5rem)] relative">
-        {/* Hamburger Menu */}
-        <div className="absolute top-8 left-8 z-50 lg:hidden">
+        {/* Hamburger Menu - Always Visible */}
+        <div className="absolute top-8 left-8 z-50">
           <MobileMenu 
             trigger={
               <Button 
