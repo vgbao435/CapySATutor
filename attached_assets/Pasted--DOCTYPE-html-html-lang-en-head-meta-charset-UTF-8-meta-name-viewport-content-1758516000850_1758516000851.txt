@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #808080 0%, #707070 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5f1e8 0%, #ede4d3 100%);
+            min-height: 100vh;
+            position: relative;
+            padding: 30px;
+        }
+        
+        .hamburger-menu {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ff8b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.2s ease;
+        }
+        
+        .hamburger-menu:hover {
+            transform: scale(1.05);
+        }
+        
+        .hamburger-menu::before {
+            content: '☰';
+            color: white;
+            font-size: 18px;
+        }
+        
+        .main-title {
+            text-align: center;
+            color: #ff8b6b;
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .capybot-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .capybot-avatar {
+            width: 80px;
+            height: 80px;
+            background: #9cb88d;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .capybot-text {
+            color: #9cb88d;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .review-options {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .review-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        
+        .review-item:hover {
+            background-color: #f8f8f8;
+            margin: 0 -20px;
+            padding: 20px 20px;
+            border-radius: 10px;
+        }
+        
+        .review-item-text {
+            color: #9cb88d;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .arrow {
+            color: #9cb88d;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .chat-bubble {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            margin-left: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .chat-bubble::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+        
+        .chat-avatar-small {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            width: 35px;
+            height: 35px;
+            background: #9cb88d;
+            border-radius: 50%;
+        }
+        
+        .chat-text {
+            color: #666;
+            font-size: 16px;
+            font-style: italic;
+        }
+        
+        .help-button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            color: #999;
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+        
+        .help-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .main-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            
+            .review-options {
+                padding: 30px 20px;
+            }
+            
+            .chat-bubble {
+                margin-left: 40px;
+            }
+            
+            .hamburger-menu, .help-button {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hamburger-menu"></div>
+        
+        <h1 class="main-title">It's time to review!</h1>
+        
+        <div class="capybot-section">
+            <div class="capybot-avatar"></div>
+            <div class="capybot-text">Review with CapyBot!</div>
+        </div>
+        
+        <div class="review-options">
+            <div class="review-item" id="mistakes">
+                <span class="review-item-text">Mistakes</span>
+                <span class="arrow">→</span>
+            </div>
+            
+            <div class="review-item" id="saved">
+                <span class="review-item-text">Saved for review</span>
+                <span class="arrow">→</span>
+            </div>
+            
+            <div class="review-item" id="review-mode">
+                <span class="review-item-text">Review mode</span>
+                <span class="arrow">→</span>
+            </div>
+        </div>
+        
+        <div class="chat-bubble">
+            <div class="chat-avatar-small"></div>
+            <div class="chat-text">What would you like to start with?</div>
+        </div>
+        
+        <div class="help-button">?</div>
+    </div>
+    
+    <script>
+        // Add click functionality to review items
+        const reviewItems = document.querySelectorAll('.review-item');
+        
+        reviewItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const itemText = this.querySelector('.review-item-text').textContent;
+                alert(`Starting ${itemText}!`);
+                console.log(`Selected: ${itemText}`);
+            });
+        });
+        
+        // Hamburger menu functionality
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        hamburgerMenu.addEventListener('click', function() {
+            alert('Menu opened!');
+        });
+        
+        // Help button functionality
+        const helpButton = document.querySelector('.help-button');
+        helpButton.addEventListener('click', function() {
+            alert('Help: Choose what you\'d like to review - your mistakes, saved questions, or start review mode!');
+        });
+        
+        // Add some interactive feedback
+        reviewItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
