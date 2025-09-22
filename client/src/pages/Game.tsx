@@ -105,10 +105,11 @@ export default function Game() {
                   <div
                     className={`
                       px-8 py-4 text-center rounded-[25px] text-base font-medium cursor-pointer transition-all duration-300
+                      hover:scale-105 hover:shadow-lg
                       lg:min-w-[140px] lg:px-5 lg:py-3 lg:text-sm
                       ${isActive 
-                        ? 'bg-[hsl(var(--capybot-orange))] text-white' 
-                        : 'bg-[hsl(var(--capybot-orange))]/15 text-[hsl(var(--capybot-orange))]'
+                        ? 'bg-[hsl(var(--capybot-orange))] text-white shadow-lg' 
+                        : 'bg-[hsl(var(--capybot-orange))]/15 text-[hsl(var(--capybot-orange))] hover:bg-[hsl(var(--capybot-orange))]/25'
                       }
                     `}
                     data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
