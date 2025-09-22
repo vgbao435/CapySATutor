@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capybara Bakery Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #808080 0%, #707070 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .game-container {
+            background: linear-gradient(135deg, #f5f1e8 0%, #ede4d3 100%);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 40px);
+            position: relative;
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .menu-item {
+            padding: 20px 25px;
+            text-align: center;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item.inactive {
+            background-color: #fff5e6;
+            color: #ff8b6b;
+        }
+        
+        .menu-item.active {
+            background-color: #ff8b6b;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 139, 107, 0.4);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .welcome-title {
+            color: #ff8b6b;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+        
+        .game-actions {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+        
+        .play-button {
+            background: #ff8b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 139, 107, 0.3);
+        }
+        
+        .play-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 139, 107, 0.4);
+            background: #ff7a5c;
+        }
+        
+        .store-link {
+            color: #ff8b6b;
+            font-size: 20px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .store-link:hover {
+            transform: translateY(-2px);
+            text-shadow: 0 2px 4px rgba(255, 139, 107, 0.3);
+        }
+        
+        .progress-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .question-counter {
+            color: #9cb88d;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .layers-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .layer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .layer-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .layer-circle:hover {
+            transform: scale(1.1);
+        }
+        
+        .layer-circle.active {
+            background: #ff8b6b;
+            box-shadow: 0 4px 12px rgba(255, 139, 107, 0.4);
+        }
+        
+        .layer-circle.completed {
+            background: #f4d19b;
+        }
+        
+        .layer-text {
+            color: #9cb88d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .profile-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            text-align: center;
+            height: fit-content;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: #9cb88d;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-name {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .profile-level {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stat-label {
+            color: #ff8b6b;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .balance {
+            font-size: 24px !important;
+            color: #333 !important;
+        }
+        
+        .help-button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            color: #999;
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+        
+        .help-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 1024px) {
+            .game-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 10px;
+            }
+            
+            .menu-item {
+                min-width: 140px;
+                padding: 15px 20px;
+                font-size: 14px;
+            }
+            
+            .welcome-title {
+                font-size: 28px;
+            }
+            
+            .game-actions {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .layers-container {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .layer-circle {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="sidebar">
+            <div class="menu-item inactive">Home</div>
+            <div class="menu-item inactive">Practice Mode</div>
+            <div class="menu-item inactive">Review Mode</div>
+            <div class="menu-item inactive">Full Length Practice</div>
+            <div class="menu-item active">Game Mode</div>
+        </div>
+        
+        <div class="main-content">
+            <h1 class="welcome-title">Welcome to Capybara Bakery!</h1>
+            
+            <div class="game-actions">
+                <button class="play-button" id="play-btn">Play</button>
+                <a href="#" class="store-link" id="store-link">Store</a>
+            </div>
+            
+            <div class="progress-section">
+                <div class="question-counter">Question 1/5</div>
+                
+                <div class="layers-container">
+                    <div class="layer">
+                        <div class="layer-circle active">1</div>
+                        <div class="layer-text">Layer 1</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-circle completed">2</div>
+                        <div class="layer-text">Layer 2</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-circle completed">3</div>
+                        <div class="layer-text">Layer 3</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-circle completed">4</div>
+                        <div class="layer-text">Layer 4</div>
+                    </div>
+                    <div class="layer">
+                        <div class="layer-circle completed">5</div>
+                        <div class="layer-text">Layer 5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-section">
+            <div class="profile-avatar"></div>
+            <div class="profile-name">Capybara Name</div>
+            <div class="profile-level">Current Level</div>
+            
+            <div class="stats">
+                <div class="stat-row">
+                    <span class="stat-label">Current Balance:</span>
+                    <span class="stat-value balance">$127</span>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">Baker Stats:</span>
+                    <span class="stat-value"></span>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">Reputation</span>
+                    <span class="stat-value">82%</span>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">Orders Today</span>
+                    <span class="stat-value">28</span>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">Perfect Pastries</span>
+                    <span class="stat-value">25</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="help-button">?</div>
+    </div>
+    
+    <script>
+        // Menu item functionality
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.classList.add('inactive');
+                });
+                
+                this.classList.remove('inactive');
+                this.classList.add('active');
+                
+                console.log('Selected menu:', this.textContent.trim());
+            });
+        });
+        
+        // Play button functionality
+        const playButton = document.getElementById('play-btn');
+        playButton.addEventListener('click', function() {
+            this.textContent = 'Starting...';
+            this.style.background = '#ccc';
+            this.style.cursor = 'not-allowed';
+            
+            setTimeout(() => {
+                alert('Welcome to Capybara Bakery!\n\nStart baking delicious pastries and build your bakery empire!');
+                console.log('Game started');
+                
+                this.textContent = 'Play';
+                this.style.background = '#ff8b6b';
+                this.style.cursor = 'pointer';
+            }, 1500);
+        });
+        
+        // Store link functionality
+        const storeLink = document.getElementById('store-link');
+        storeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Welcome to the Bakery Store!\n\nHere you can buy new equipment, ingredients, and decorations for your bakery!');
+            console.log('Store opened');
+        });
+        
+        // Layer functionality
+        const layers = document.querySelectorAll('.layer-circle');
+        layers.forEach((layer, index) => {
+            layer.addEventListener('click', function() {
+                alert(`Layer ${index + 1} selected!\n\nThis represents your bakery level progress.`);
+                console.log(`Layer ${index + 1} clicked`);
+            });
+        });
+        
+        // Help button functionality
+        const helpButton = document.querySelector('.help-button');
+        helpButton.addEventListener('click', function() {
+            alert('Capybara Bakery Help:\n\n• Complete questions to progress through layers\n• Earn money by baking perfect pastries\n• Build your reputation by fulfilling orders\n• Visit the store to upgrade your bakery!');
+        });
+        
+        // Simulate dynamic stats updates
+        setInterval(() => {
+            const reputation = document.querySelector('.stat-row:nth-child(3) .stat-value');
+            const ordersToday = document.querySelector('.stat-row:nth-child(4) .stat-value');
+            
+            if (Math.random() > 0.8) {
+                const currentOrders = parseInt(ordersToday.textContent);
+                ordersToday.textContent = currentOrders + 1;
+                
+                if (Math.random() > 0.7) {
+                    const currentRep = parseInt(reputation.textContent.replace('%', ''));
+                    if (currentRep < 100) {
+                        reputation.textContent = (currentRep + 1) + '%';
+                    }
+                }
+            }
+        }, 5000);
+    </script>
+</body>RetryClaude does not have the ability to run the code it generates yet.Bthe layer should not be interactiveEditCapybara Bakery Game InterfaceInteractive artifact ∙ Version 2 Capybara Bakery Game InterfaceInteractive artifact ∙ Version 3 Perfect! I've updated the HTML to make the layers non-interactive. Here are the changes I made:
+
+Removed cursor pointer from .layer-circle CSS
+Removed hover effects (scale transform on hover)
+Removed transition animations from the layer circles
+Removed click event listeners for the layer functionality
+
+Now the layer circles are purely visual indicators showing progress through the bakery levels, just like in your original image. They display the current state (active Layer 1 in orange, completed Layers 2-5 in beige) but don't respond to user interaction.RetryClaude can make mistakes. Please double-check responses. Sonnet 4

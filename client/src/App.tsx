@@ -8,6 +8,7 @@ import Chat from "@/pages/Chat";
 import Practice from "@/pages/Practice";
 import Review from "@/pages/Review";
 import FullTest from "@/pages/FullTest";
+import Game from "@/pages/Game";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/practice" component={Practice} />
       <Route path="/review" component={Review} />
       <Route path="/fulltest" component={FullTest} />
+      <Route path="/game" component={Game} />
       <Route component={NotFound} />
     </Switch>
   );
