@@ -87,45 +87,33 @@ export default function Game() {
               Welcome to Capybara Bakery!
             </h1>
             
-            {/* Play and Store Buttons */}
-            <div className="flex items-center gap-20 mb-12 lg:flex-col lg:gap-8 lg:mb-8">
-              {currentView === 'play' ? (
-                <>
-                  <Button
-                    onClick={handlePlay}
-                    size="lg"
-                    className="rounded-[25px] px-16 py-4 text-xl font-semibold bg-[hsl(var(--capybot-orange))] lg:px-12 lg:py-3 lg:text-lg"
-                    data-testid="button-play-active"
-                  >
-                    Play
-                  </Button>
-                  <button
-                    onClick={handleStore}
-                    className="text-[hsl(var(--capybot-orange))] text-xl font-medium lg:text-lg"
-                    data-testid="button-store-link"
-                  >
-                    Store
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={handlePlay}
-                    className="text-[hsl(var(--capybot-orange))] text-xl font-medium lg:text-lg"
-                    data-testid="button-play-link"
-                  >
-                    Play
-                  </button>
-                  <Button
-                    onClick={handleStore}
-                    size="lg"
-                    className="rounded-[25px] px-16 py-4 text-xl font-semibold bg-[hsl(var(--capybot-orange))] lg:px-12 lg:py-3 lg:text-lg"
-                    data-testid="button-store-active"
-                  >
-                    Store
-                  </Button>
-                </>
-              )}
+            {/* Play and Store Buttons - Same Line with White Backgrounds */}
+            <div className="flex items-center gap-8 mb-12">
+              <Button
+                onClick={handlePlay}
+                size="lg"
+                className={`rounded-[25px] px-16 py-4 text-xl font-semibold bg-white lg:px-12 lg:py-3 lg:text-lg ${
+                  currentView === 'play' 
+                    ? 'text-[hsl(var(--capybot-orange))] border-2 border-[hsl(var(--capybot-orange))]' 
+                    : 'text-gray-600 border-2 border-gray-300'
+                }`}
+                data-testid={currentView === 'play' ? "button-play-active" : "button-play-link"}
+              >
+                Play
+              </Button>
+              
+              <Button
+                onClick={handleStore}
+                size="lg"
+                className={`rounded-[25px] px-16 py-4 text-xl font-semibold bg-white lg:px-12 lg:py-3 lg:text-lg ${
+                  currentView === 'store' 
+                    ? 'text-[hsl(var(--capybot-orange))] border-2 border-[hsl(var(--capybot-orange))]' 
+                    : 'text-gray-600 border-2 border-gray-300'
+                }`}
+                data-testid={currentView === 'store' ? "button-store-active" : "button-store-link"}
+              >
+                Store
+              </Button>
             </div>
             
             {/* Conditional Content Based on Current View */}
