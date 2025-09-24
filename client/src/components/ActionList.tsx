@@ -13,7 +13,7 @@ export function ActionList({ onPracticeClick, onReviewClick, onFullTestClick }: 
       <Button
         onClick={onPracticeClick}
         variant="ghost"
-        className="w-full justify-between px-8 py-7 h-auto bg-[hsl(var(--capybot-green-light))] text-[hsl(var(--capybot-green))] rounded-[var(--capybot-radius-large)] shadow-sm"
+        className="w-full justify-between px-8 py-7 h-auto bg-white text-[#9CB88D] rounded-[var(--capybot-radius-large)] shadow-sm"
         data-testid="button-practice-english"
       >
         <span className="font-semibold text-lg">Practice English questions</span>
@@ -23,7 +23,7 @@ export function ActionList({ onPracticeClick, onReviewClick, onFullTestClick }: 
       <Button
         onClick={onReviewClick}
         variant="ghost"
-        className="w-full justify-between px-8 py-7 h-auto bg-[hsl(var(--capybot-green-light))] text-[hsl(var(--capybot-green))] rounded-[var(--capybot-radius-large)] shadow-sm"
+        className="w-full justify-between px-8 py-7 h-auto bg-white text-[#9CB88D] rounded-[var(--capybot-radius-large)] shadow-sm"
         data-testid="button-review-wrong"
       >
         <span className="font-semibold text-lg">Review wrong answers</span>
@@ -33,7 +33,7 @@ export function ActionList({ onPracticeClick, onReviewClick, onFullTestClick }: 
       <Button
         onClick={onFullTestClick}
         variant="ghost"
-        className="w-full justify-between px-8 py-7 h-auto bg-[hsl(var(--capybot-green-light))] text-[hsl(var(--capybot-green))] rounded-[var(--capybot-radius-large)] shadow-sm"
+        className="w-full justify-between px-8 py-7 h-auto bg-white text-[#9CB88D] rounded-[var(--capybot-radius-large)] shadow-sm"
         data-testid="button-full-test"
       >
         <span className="font-semibold text-lg">Complete a full length test</span>
