@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -43,7 +43,7 @@ export default function Game() {
     console.log("Switched to Play view");
   };
 
-  const handleStore = (e: React.MouseEvent) => {
+  const handleStore = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setCurrentView('store');
     console.log("Switched to Store view");
