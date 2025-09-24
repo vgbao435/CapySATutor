@@ -31,8 +31,8 @@ export default function FullTest() {
   };
 
   return (
-    <div className="h-screen bg-gradient-to-br from-gray-500 to-gray-600 overflow-hidden">
-      <div className="h-full bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 relative flex items-center justify-center">
+    <div className="h-screen bg-gradient-to-br from-gray-500 to-gray-600 overflow-hidden relative">
+      <div className="h-full bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 flex items-center justify-center">
         {/* Hamburger Menu */}
         <div className="absolute top-8 left-8">
           <MobileMenu 
@@ -71,18 +71,18 @@ export default function FullTest() {
             {isStarting ? "Starting..." : "Start"}
           </Button>
         </Card>
-
-        {/* Help Button */}
-        <Button
-          onClick={handleHelpClick}
-          variant="ghost"
-          size="icon"
-          className="absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
-          data-testid="button-help-fulltest"
-        >
-          <HelpCircle className="h-5 w-5" />
-        </Button>
       </div>
+
+      {/* Help Button - positioned relative to the entire viewport */}
+      <Button
+        onClick={handleHelpClick}
+        variant="ghost"
+        size="icon"
+        className="fixed bottom-4 right-4 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all z-50"
+        data-testid="button-help-fulltest"
+      >
+        <HelpCircle className="h-5 w-5" />
+      </Button>
     </div>
   );
 }
