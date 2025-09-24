@@ -71,18 +71,18 @@ export default function FullTest() {
             {isStarting ? "Starting..." : "Start"}
           </Button>
         </Card>
-      </div>
 
-      {/* Help Button - positioned relative to the entire viewport */}
-      <Button
-        onClick={handleHelpClick}
-        variant="ghost"
-        size="icon"
-        className="fixed bottom-4 right-4 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all z-50"
-        data-testid="button-help-fulltest"
-      >
-        <HelpCircle className="h-5 w-5" />
-      </Button>
+        {/* Help Button - positioned in bottom right corner */}
+        <Button
+          onClick={handleHelpClick}
+          variant="ghost"
+          size="icon"
+          className="absolute bottom-6 right-6 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
+          data-testid="button-help-fulltest"
+        >
+          <HelpCircle className="h-5 w-5" />
+        </Button>
+      </div>
     </div>
   );
 }
