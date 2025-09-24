@@ -78,11 +78,11 @@
 
   /* CapyBot Design System Colors */
   --capybot-bg: 41 40% 94%;           /* #F5F1E8 - warm beige background */
-  --capybot-orange: 25 95% 53%;       /* orange hamburger menu */
+  --capybot-orange: 15 100% 71%;      /* #FF8B6B - orange hamburger menu */
   --capybot-green: 142 69% 58%;       /* green action buttons and avatar */
   --capybot-green-light: 142 40% 85%; /* light green button backgrounds */
   --capybot-brown: 35 70% 25%;        /* dark brown for scores */
-  --capybot-orange-text: 25 95% 53%;  /* orange text */
+  --capybot-orange-text: 15 100% 71%; /* #FF8B6B - orange text */
   --capybot-text-primary: 220 15% 25%; /* primary text color */
   --capybot-card-bg: 0 0% 100%;       /* white card backgrounds */
   --capybot-help-bg: 0 0% 100%;       /* white help button background */

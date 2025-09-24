@@ -109,13 +109,13 @@ export default function Chat() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#E8D5B7' }}>
       {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b border-orange-200">
+      <div className="flex items-center justify-between p-6 border-b" style={{borderColor: '#FFE4DC'}}>
         <div className="flex items-center gap-4">
           <Link href="/">
             <Button 
               variant="ghost" 
               size="icon" 
-              className="w-10 h-10 hover:bg-orange-100"
+              className="w-10 h-10 hover:bg-[#FFF5F1]"
               data-testid="button-back"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -131,7 +131,7 @@ export default function Chat() {
             />
             <div>
               <h1 className="text-xl font-semibold text-amber-800" data-testid="text-chat-title">Chat with CapyBot</h1>
-              <p className="text-sm text-orange-600" data-testid="text-chat-subtitle">SAT Question Analysis</p>
+              <p className="text-sm" style={{color: '#FF8B6B'}} data-testid="text-chat-subtitle">SAT Question Analysis</p>
             </div>
           </div>
         </div>
@@ -166,38 +166,38 @@ export default function Chat() {
                     </div>
                   )}
                   
-                  <Card className={`${message.type === 'user' ? 'bg-orange-400 text-white' : 'bg-orange-50 border-orange-200'}`}>
+                  <Card className={`${message.type === 'user' ? 'text-white' : ''}`} style={message.type === 'user' ? {backgroundColor: '#FF8B6B'} : {backgroundColor: '#FFF5F1', borderColor: '#FFE4DC'}}>
                     <CardContent className="p-4">
                       <p className="text-sm" data-testid={`text-message-${message.id}`}>{message.content}</p>
                       
                       {message.analysis && (
-                        <div className="mt-4 space-y-3 border-t border-orange-200 pt-3">
+                        <div className="mt-4 space-y-3 border-t pt-3" style={{borderColor: '#FFE4DC'}}>
                           <div className="grid grid-cols-2 gap-4 text-xs">
                             <div>
-                              <span className="font-semibold text-orange-700">Question Type:</span>
+                              <span className="font-semibold" style={{color: '#E5704F'}}>Question Type:</span>
                               <p className="text-amber-800" data-testid="text-question-type">{message.analysis.questionType}</p>
                             </div>
                             <div>
-                              <span className="font-semibold text-orange-700">Correct Answer:</span>
+                              <span className="font-semibold" style={{color: '#E5704F'}}>Correct Answer:</span>
                               <p className="text-amber-800 font-bold" data-testid="text-correct-answer">{message.analysis.correctAnswer}</p>
                             </div>
                             <div>
-                              <span className="font-semibold text-orange-700">Subject:</span>
+                              <span className="font-semibold" style={{color: '#E5704F'}}>Subject:</span>
                               <p className="text-amber-800" data-testid="text-subject">{message.analysis.subject}</p>
                             </div>
                             <div>
-                              <span className="font-semibold text-orange-700">Difficulty:</span>
+                              <span className="font-semibold" style={{color: '#E5704F'}}>Difficulty:</span>
                               <p className="text-amber-800" data-testid="text-difficulty">{message.analysis.difficulty}</p>
                             </div>
                           </div>
                           
                           <div>
-                            <h4 className="font-semibold text-sm mb-1 text-orange-700">Explanation:</h4>
+                            <h4 className="font-semibold text-sm mb-1" style={{color: '#E5704F'}}>Explanation:</h4>
                             <p className="text-sm text-amber-800" data-testid="text-explanation">{message.analysis.explanation}</p>
                           </div>
                           
                           <div>
-                            <h4 className="font-semibold text-sm mb-1 text-orange-700">Step-by-Step Process:</h4>
+                            <h4 className="font-semibold text-sm mb-1" style={{color: '#E5704F'}}>Step-by-Step Process:</h4>
                             <ol className="list-decimal list-inside space-y-1">
                               {message.analysis.steps.map((step, index) => (
                                 <li key={index} className="text-sm text-amber-800" data-testid={`step-${index}`}>{step}</li>
@@ -206,7 +206,7 @@ export default function Chat() {
                           </div>
                           
                           <div>
-                            <h4 className="font-semibold text-sm mb-1 text-orange-700">Logic Pattern:</h4>
+                            <h4 className="font-semibold text-sm mb-1" style={{color: '#E5704F'}}>Logic Pattern:</h4>
                             <p className="text-sm text-amber-800" data-testid="text-logic-pattern">{message.analysis.logicPattern}</p>
                           </div>
                         </div>
@@ -214,7 +214,7 @@ export default function Chat() {
                     </CardContent>
                   </Card>
                   
-                  <div className={`text-xs text-orange-600 mt-1 ${message.type === 'user' ? 'text-right' : 'text-left'}`}>
+                  <div className={`text-xs mt-1 ${message.type === 'user' ? 'text-right' : 'text-left'}`} style={{color: '#FF8B6B'}}>
                     {message.timestamp.toLocaleTimeString()}
                   </div>
                 </div>
@@ -227,10 +227,10 @@ export default function Chat() {
                   <img src={capyBotIcon} alt="CapyBot" className="w-6 h-6 rounded" />
                   <span className="text-sm font-medium text-amber-800">CapyBot</span>
                 </div>
-                <Card className="bg-orange-50 border-orange-200 ml-8">
+                <Card className="ml-8" style={{backgroundColor: '#FFF5F1', borderColor: '#FFE4DC'}}>
                   <CardContent className="p-4">
                     <div className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-orange-500" />
+                      <Loader2 className="h-4 w-4 animate-spin" style={{color: '#FF8B6B'}} />
                       <span className="text-sm text-amber-800">Analyzing your question...</span>
                     </div>
                   </CardContent>
@@ -240,20 +240,20 @@ export default function Chat() {
           </div>
 
           {/* Input Area */}
-          <div className="border-t border-orange-200 p-6">
+          <div className="border-t p-6" style={{borderColor: '#FFE4DC'}}>
             <form onSubmit={handleSubmit} className="flex gap-3">
               <Textarea
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Paste your SAT question here... Include the full question text and answer choices if applicable."
-                className="flex-1 min-h-[80px] resize-none border-orange-200 focus:border-orange-400"
+                className="flex-1 min-h-[80px] resize-none border-[#FFE4DC] focus:border-[#FF8B6B]"
                 disabled={isLoading}
                 data-testid="input-question"
               />
               <Button 
                 type="submit" 
                 disabled={!inputText.trim() || isLoading}
-                className="bg-orange-400 hover:bg-orange-500 text-white px-6"
+                className="text-white px-6 bg-[#FF8B6B] hover:bg-[#E5704F]"
                 data-testid="button-send"
               >
                 <Send className="h-4 w-4" />

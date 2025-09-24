@@ -30,11 +30,11 @@ export default function ScoreDashboard({ scoreData }: ScoreDashboardProps) {
             <div className="flex justify-center gap-8">
               <div className="text-center">
                 <div className="text-2xl font-semibold" data-testid="text-math-score">{mathScore}</div>
-                <div className="text-sm text-orange-500 font-medium" data-testid="text-math-label">Math</div>
+                <div className="text-sm font-medium" style={{color: '#FF8B6B'}} data-testid="text-math-label">Math</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-semibold" data-testid="text-english-score">{englishScore}</div>
-                <div className="text-sm text-orange-500 font-medium" data-testid="text-english-label">English</div>
+                <div className="text-sm font-medium" style={{color: '#FF8B6B'}} data-testid="text-english-label">English</div>
               </div>
             </div>
           </div>
@@ -57,8 +57,8 @@ export default function ScoreDashboard({ scoreData }: ScoreDashboardProps) {
 
         <Card className="hover-elevate" data-testid="card-wrong-answers">
           <CardContent className="flex items-center gap-3 pt-6">
-            <div className="p-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg">
-              <Calculator className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+            <div className="p-2 rounded-lg bg-[#FFF5F1] dark:bg-[#FF8B6B]/20">
+              <Calculator className="w-5 h-5" style={{color: '#FF8B6B'}} />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Review Needed</p>
