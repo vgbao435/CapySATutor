@@ -71,20 +71,20 @@ export default function Practice() {
               data-testid="card-math-practice"
             >
               <div className="grid grid-cols-2 gap-2 mb-6 justify-items-center">
-                <div className="w-12 h-12 bg-[hsl(var(--capybot-green))] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                <div className="w-12 h-12 bg-[#9CB88D] rounded-xl flex items-center justify-center text-white text-xl font-bold">
                   <Plus className="w-5 h-5" />
                 </div>
-                <div className="w-12 h-12 bg-[hsl(var(--capybot-green))] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                <div className="w-12 h-12 bg-[#9CB88D] rounded-xl flex items-center justify-center text-white text-xl font-bold">
                   <Minus className="w-5 h-5" />
                 </div>
-                <div className="w-12 h-12 bg-[hsl(var(--capybot-green))] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                <div className="w-12 h-12 bg-[#9CB88D] rounded-xl flex items-center justify-center text-white text-xl font-bold">
                   <X className="w-5 h-5" />
                 </div>
-                <div className="w-12 h-12 bg-[hsl(var(--capybot-green))] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                <div className="w-12 h-12 bg-[#9CB88D] rounded-xl flex items-center justify-center text-white text-xl font-bold">
                   <Equal className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-[hsl(var(--capybot-green))] text-lg font-semibold">
+              <div className="text-[#9CB88D] text-lg font-semibold">
                 Math
               </div>
             </Card>
@@ -95,10 +95,10 @@ export default function Practice() {
               onClick={handleReadingClick}
               data-testid="card-reading-practice"
             >
-              <div className="w-24 h-16 bg-[hsl(var(--capybot-green))] rounded-xl mx-auto mb-6 flex items-center justify-center relative">
+              <div className="w-24 h-16 bg-[#9CB88D] rounded-xl mx-auto mb-6 flex items-center justify-center relative">
                 <BookOpen className="w-8 h-8 text-white" />
               </div>
-              <div className="text-[hsl(var(--capybot-green))] text-lg font-semibold leading-tight">
+              <div className="text-[#9CB88D] text-lg font-semibold leading-tight">
                 Reading<br />&<br />Writing
               </div>
             </Card>
