@@ -72,17 +72,24 @@ export default function FullTest() {
           </Button>
         </Card>
 
-        {/* Help Button - positioned in bottom right corner */}
-        <Button
-          onClick={handleHelpClick}
-          variant="ghost"
-          size="icon"
-          className="absolute bottom-6 right-6 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
-          data-testid="button-help-fulltest"
-        >
-          <HelpCircle className="h-5 w-5" />
-        </Button>
       </div>
+
+      {/* Help Button - fixed to viewport bottom right */}
+      <Button
+        onClick={handleHelpClick}
+        variant="ghost"
+        size="icon"
+        className="w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          zIndex: 50
+        }}
+        data-testid="button-help-fulltest"
+      >
+        <HelpCircle className="h-5 w-5" />
+      </Button>
     </div>
   );
 }
