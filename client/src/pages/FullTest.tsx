@@ -77,7 +77,7 @@ export default function FullTest() {
           onClick={handleHelpClick}
           variant="ghost"
           size="icon"
-          className="absolute bottom-8 right-8 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
+          className="absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full shadow-md hover:scale-110 hover:shadow-lg text-gray-500 transition-all"
           data-testid="button-help-fulltest"
         >
           <HelpCircle className="h-5 w-5" />
