@@ -45,8 +45,8 @@ export default function Review() {
 
         {/* CapyBot Section */}
         <div className="text-center mb-12">
-          <div className="w-20 h-20 bg-[hsl(var(--capybot-green))] rounded-full mx-auto mb-5"></div>
-          <div className="text-[hsl(var(--capybot-green))] text-lg font-medium">
+          <div className="w-20 h-20 bg-[#9CB88D] rounded-full mx-auto mb-5"></div>
+          <div className="text-[#9CB88D] text-lg font-medium">
             Review with CapyBot!
           </div>
         </div>
@@ -65,10 +65,10 @@ export default function Review() {
                 `}
                 data-testid={`review-item-${option.id}`}
               >
-                <span className="text-[hsl(var(--capybot-green))] text-lg font-medium">
+                <span className="text-[#9CB88D] text-lg font-medium">
                   {option.text}
                 </span>
-                <ArrowRight className="text-[hsl(var(--capybot-green))] h-5 w-5 font-bold" />
+                <ArrowRight className="text-[#9CB88D] h-5 w-5 font-bold" />
               </div>
             ))}
           </div>
@@ -77,7 +77,7 @@ export default function Review() {
         {/* Chat Bubble */}
         <div className="relative ml-16 mb-10">
           {/* Small CapyBot Avatar */}
-          <div className="absolute -left-12 top-3 w-9 h-9 bg-[hsl(var(--capybot-green))] rounded-full"></div>
+          <div className="absolute -left-12 top-3 w-9 h-9 bg-[#9CB88D] rounded-full"></div>
           
           {/* Chat Bubble */}
           <Card className="bg-white rounded-3xl px-6 py-5 shadow-md relative">
