@@ -78,17 +78,17 @@ export default function Game() {
           />
         </div>
 
-        {/* Layout Container - 2 Column Layout */}
-        <div className="grid grid-cols-[1fr_280px] gap-8 h-full p-8 lg:grid-cols-1 lg:gap-6 lg:p-6">
+        {/* Layout Container - Center-Focused Layout */}
+        <div className="flex h-full p-8 gap-6">
 
-          {/* Main Content - Store Interface */}
-          <div className="flex flex-col items-center justify-start pt-16 px-8">
-            <h1 className="text-[hsl(var(--capybot-orange))] text-5xl font-semibold mb-16 lg:text-4xl lg:mb-12" data-testid="text-welcome-title">
+          {/* Main Content - Center Focus */}
+          <div className="flex-1 min-w-0 flex flex-col items-center justify-start pt-12 px-4">
+            <h1 className="text-[hsl(var(--capybot-orange))] text-6xl font-bold mb-12 lg:text-4xl lg:mb-8" data-testid="text-welcome-title">
               Welcome to Capybara Bakery!
             </h1>
             
             {/* Play and Store Buttons */}
-            <div className="flex items-center gap-16 mb-16 lg:flex-col lg:gap-8 lg:mb-12">
+            <div className="flex items-center gap-20 mb-12 lg:flex-col lg:gap-8 lg:mb-8">
               {currentView === 'play' ? (
                 <>
                   <Button
@@ -131,7 +131,7 @@ export default function Game() {
             {/* Conditional Content Based on Current View */}
             {currentView === 'play' ? (
               // PLAY SUBPAGE CONTENT
-              <div className="w-full max-w-2xl">
+              <div className="w-full max-w-4xl">
                 {/* Question Progress */}
                 <div className="text-center mb-8">
                   <div className="text-[hsl(var(--capybot-green))] text-lg font-medium" data-testid="text-question-progress">
@@ -140,7 +140,7 @@ export default function Game() {
                 </div>
                 
                 {/* Question Content Area */}
-                <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full min-h-[300px] mb-12">
+                <Card className="bg-white rounded-[20px] p-12 shadow-sm w-full min-h-[400px] mb-16">
                   <div className="flex items-center justify-center h-full">
                     <div className="text-center space-y-6">
                       <div className="text-gray-600 text-lg">Ready to start your bakery adventure?</div>
@@ -156,7 +156,7 @@ export default function Game() {
                 </Card>
                 
                 {/* Layer Progress */}
-                <div className="bg-white rounded-[20px] p-6 shadow-sm">
+                <div className="bg-white rounded-[20px] p-8 shadow-sm">
                   <div className="flex items-center justify-center gap-8 lg:gap-4">
                     {layers.map((layer) => (
                       <div key={layer.id} className="flex flex-col items-center gap-2">
@@ -180,7 +180,7 @@ export default function Game() {
               </div>
             ) : (
               // STORE SUBPAGE CONTENT
-              <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-2xl">
+              <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-4xl">
                 
                 {/* Level Up Section */}
                 <div className="text-center mb-8">
@@ -230,36 +230,41 @@ export default function Game() {
             )}
           </div>
 
-          {/* Right Profile Section */}
-          <div className="flex flex-col items-center pt-16 lg:order-first lg:pt-8">
-            <div className="w-24 h-24 bg-[hsl(var(--capybot-green))] rounded-full mb-6" data-testid="profile-avatar"></div>
-            <div className="text-gray-800 text-xl font-semibold mb-2" data-testid="text-profile-name">Capybara Name</div>
-            <div className="text-gray-400 text-sm mb-8" data-testid="text-profile-level">Current Level</div>
+          {/* Compact Right Profile Section */}
+          <div className="flex flex-col items-center pt-12 space-y-4 w-[200px] flex-shrink-0">
+            {/* Profile Card */}
+            <Card className="bg-white rounded-[20px] p-4 shadow-sm w-full">
+              <div className="flex flex-col items-center text-center space-y-3">
+                <div className="w-16 h-16 bg-[hsl(var(--capybot-green))] rounded-full" data-testid="profile-avatar"></div>
+                <div>
+                  <div className="text-gray-800 text-base font-semibold" data-testid="text-profile-name">Capybara Name</div>
+                  <div className="text-gray-400 text-xs" data-testid="text-profile-level">Current Level</div>
+                </div>
+              </div>
+            </Card>
             
-            <Card className="bg-white rounded-[20px] p-6 shadow-sm w-full">
-              <div className="space-y-5">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-400 text-sm">Current Balance:</span>
-                  <span className="text-gray-800 text-2xl font-bold" data-testid="text-balance">${stats.balance}</span>
+            {/* Stats Card */}
+            <Card className="bg-white rounded-[20px] p-4 shadow-sm w-full">
+              <div className="space-y-3">
+                <div className="text-center">
+                  <div className="text-[hsl(var(--capybot-orange))] text-xs font-medium mb-1">Current Balance:</div>
+                  <div className="text-gray-800 text-xl font-bold" data-testid="text-balance">${stats.balance}</div>
                 </div>
                 
-                <div className="pt-2">
-                  <div className="text-gray-400 text-sm mb-4">Baker Stats:</div>
-                  
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-400 text-sm">Reputation</span>
-                      <span className="text-gray-800 text-base font-semibold" data-testid="text-reputation">{stats.reputation}%</span>
+                <div className="pt-2 border-t border-gray-100">
+                  <div className="text-[hsl(var(--capybot-orange))] text-xs font-medium mb-3 text-center">Baker Stats:</div>
+                  <div className="space-y-2">
+                    <div className="text-center">
+                      <div className="text-gray-400 text-xs">Reputation</div>
+                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-reputation">{stats.reputation}%</div>
                     </div>
-                    
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-400 text-sm">Orders Today</span>
-                      <span className="text-gray-800 text-base font-semibold" data-testid="text-orders-today">{stats.ordersToday}</span>
+                    <div className="text-center">
+                      <div className="text-gray-400 text-xs">Orders Today</div>
+                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-orders-today">{stats.ordersToday}</div>
                     </div>
-                    
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-400 text-sm">Perfect Pastries</span>
-                      <span className="text-gray-800 text-base font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</span>
+                    <div className="text-center">
+                      <div className="text-gray-400 text-xs">Perfect Pastries</div>
+                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</div>
                     </div>
                   </div>
                 </div>
