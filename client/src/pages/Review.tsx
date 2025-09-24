@@ -20,8 +20,8 @@ export default function Review() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-500 to-gray-600 flex items-center justify-center p-0">
-      <div className="w-full max-w-4xl bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 min-h-screen relative px-8 py-8">
+    <div className="min-h-screen w-full bg-gradient-to-br from-[hsl(var(--capybot-bg))] to-[hsl(var(--capybot-bg))]/90 relative">
+      <div className="w-full max-w-4xl mx-auto px-8 py-8 min-h-screen">
         {/* Hamburger Menu */}
         <div className="absolute top-8 left-8">
           <MobileMenu 
