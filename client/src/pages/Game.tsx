@@ -201,53 +201,41 @@ export default function Game() {
               </div>
             ) : (
               // STORE SUBPAGE CONTENT
-              <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-4xl">
-                
-                {/* Level Up Section */}
-                <div className="text-center mb-8">
-                  <div className="text-[hsl(var(--capybot-green))] text-lg font-medium mb-6" data-testid="text-level-up">
+              <div className="w-full max-w-4xl space-y-12">
+                {/* Level Up Title */}
+                <div className="text-center">
+                  <div className="text-[#9CB88D] text-2xl font-bold" data-testid="text-level-up">
                     Level Up
                   </div>
-                  
-                  <div className="flex items-center justify-center gap-8 mb-8 lg:flex-col lg:gap-4">
-                    <Button
-                      variant="secondary"
-                      className="rounded-[25px] px-8 py-3 text-base font-medium bg-gray-400 text-white cursor-not-allowed"
-                      disabled={true}
-                      data-testid="button-increase-orders"
-                    >
-                      Increase Orders
-                    </Button>
-                    
-                    <button
-                      className="text-[hsl(var(--capybot-orange))] text-base font-medium hover:underline"
-                      data-testid="button-increase-rewinds"
-                    >
-                      Increase Rewinds
-                    </button>
-                  </div>
+                </div>
+                
+                {/* Two Buttons - Spread Across */}
+                <div className="flex items-center justify-between gap-8">
+                  <Button
+                    className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-gray-400 text-white"
+                    data-testid="button-increase-orders"
+                  >
+                    Increase Orders
+                  </Button>
                   
                   <Button
-                    className="rounded-[25px] px-12 py-3 text-lg font-semibold bg-[hsl(var(--capybot-green))] hover:bg-[hsl(var(--capybot-green))]/90 mb-8"
+                    className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-[#F5F2E8] text-[#FF8B6B]"
+                    data-testid="button-increase-rewinds"
+                  >
+                    Increase Rewinds
+                  </Button>
+                </div>
+                
+                {/* Shop Button */}
+                <div className="text-center">
+                  <Button
+                    className="rounded-[25px] px-16 py-4 text-xl font-bold bg-[#9CB88D] text-white hover:bg-[#9CB88D]/90"
                     data-testid="button-shop"
                   >
                     Shop
                   </Button>
                 </div>
-                
-                {/* Bottom Options */}
-                <div className="flex justify-between items-center gap-8 pt-6 border-t border-gray-200 lg:flex-col lg:gap-4">
-                  <button className="text-[hsl(var(--capybot-orange))] text-base font-medium hover:underline" data-testid="button-chef-attire">
-                    Chef Attire
-                  </button>
-                  <button className="text-[hsl(var(--capybot-orange))] text-base font-medium hover:underline" data-testid="button-days-off">
-                    Days Off
-                  </button>
-                  <button className="text-[hsl(var(--capybot-orange))] text-base font-medium hover:underline" data-testid="button-boosts">
-                    Boosts
-                  </button>
-                </div>
-              </Card>
+              </div>
             )}
           </div>
 
