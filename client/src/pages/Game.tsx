@@ -210,20 +210,22 @@ export default function Game() {
                     </div>
                   </div>
                   
-                  {/* Two Display Elements - Aligned with Play/Store Navigation */}
-                  <div className="flex items-center gap-8">
-                    <div
-                      className="flex-1 rounded-[25px] px-8 py-6 text-xl font-semibold bg-gray-400 text-white text-center"
-                      data-testid="element-increase-orders"
-                    >
-                      Increase Orders
-                    </div>
-                    
-                    <div
-                      className="flex-1 rounded-[25px] px-8 py-6 text-xl font-semibold bg-[#F5F2E8] text-[#FF8B6B] text-center"
-                      data-testid="element-increase-rewinds"
-                    >
-                      Increase Rewinds
+                  {/* Two Display Elements - Middle 3/5 Width (Bar 2-4) */}
+                  <div className="flex justify-center">
+                    <div className="flex items-center gap-4 w-3/5">
+                      <div
+                        className="flex-1 rounded-[25px] px-8 py-6 text-xl font-semibold bg-gray-400 text-white text-center"
+                        data-testid="element-increase-orders"
+                      >
+                        Increase Orders
+                      </div>
+                      
+                      <div
+                        className="flex-1 rounded-[25px] px-8 py-6 text-xl font-semibold bg-[#F5F2E8] text-[#FF8B6B] text-center"
+                        data-testid="element-increase-rewinds"
+                      >
+                        Increase Rewinds
+                      </div>
                     </div>
                   </div>
                   
