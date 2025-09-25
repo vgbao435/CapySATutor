@@ -120,24 +120,25 @@ export default function Game() {
             {currentView === 'play' ? (
               // PLAY SUBPAGE CONTENT
               <div className="w-full max-w-4xl">
-                {/* Question Progress */}
-                <div className="text-center mb-8">
-                  <div className="text-[hsl(var(--capybot-green))] text-lg font-medium" data-testid="text-question-progress">
-                    Question 1/5
-                  </div>
-                </div>
-                
                 {/* Question and Answer Split Layout */}
                 <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full min-h-[400px] mb-16">
                   <div className="flex h-full gap-8">
                     
-                    {/* Left Side - Question Content */}
+                    {/* Left Side - Question Content with Progress */}
                     <div className="flex-1 p-4" data-testid="question-content">
-                      <div className="h-full flex items-center justify-center">
-                        <div className="text-center space-y-4">
+                      <div className="h-full flex flex-col justify-center">
+                        <div className="text-left space-y-6">
+                          {/* Question Progress - Now integrated */}
+                          <div className="text-[hsl(var(--capybot-green))] text-lg font-medium" data-testid="text-question-progress">
+                            Question 1/5
+                          </div>
+                          
+                          {/* Main Question */}
                           <div className="text-gray-700 text-lg font-medium">
                             What is the value of x in the equation 3x + 7 = 22?
                           </div>
+                          
+                          {/* Instructions */}
                           <div className="text-gray-500 text-sm">
                             Choose the correct answer from the options on the right.
                           </div>
