@@ -237,15 +237,24 @@ export default function Game() {
                     </div>
                   </div>
                   
-                  {/* Bottom Options */}
-                  <div className="flex justify-between items-center gap-8 pt-6 border-t border-gray-200">
-                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-chef-attire">
+                  {/* Bottom Choosable Sections - Evenly Distributed */}
+                  <div className="flex justify-between items-center gap-4 pt-6 border-t border-gray-200">
+                    <button 
+                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      data-testid="section-chef-attire"
+                    >
                       Chef Attire
                     </button>
-                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-days-off">
+                    <button 
+                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      data-testid="section-days-off"
+                    >
                       Days Off
                     </button>
-                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-boosts">
+                    <button 
+                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      data-testid="section-boosts"
+                    >
                       Boosts
                     </button>
                   </div>
