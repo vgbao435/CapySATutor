@@ -121,7 +121,7 @@ export default function Game() {
               // PLAY SUBPAGE CONTENT
               <div className="w-full max-w-4xl">
                 {/* Question and Answer Split Layout */}
-                <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full min-h-[400px] mb-16">
+                <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full min-h-[400px] mb-4">
                   <div className="flex h-full gap-8">
                     
                     {/* Left Side - Question Content with Progress */}
@@ -251,41 +251,36 @@ export default function Game() {
             )}
           </div>
 
-          {/* Compact Right Profile Section */}
-          <div className="flex flex-col items-center pt-12 space-y-4 w-[200px] min-w-[200px] max-w-[200px] flex-shrink-0">
-            {/* Profile Card */}
-            <Card className="bg-white rounded-[20px] p-4 shadow-sm w-full">
-              <div className="flex flex-col items-center text-center space-y-3">
-                <div className="w-16 h-16 bg-[hsl(var(--capybot-green))] rounded-full" data-testid="profile-avatar"></div>
+          {/* Extended Right Profile Section */}
+          <div className="flex flex-col items-center pt-12 space-y-3 w-[200px] min-w-[200px] max-w-[200px] flex-shrink-0">
+            {/* Extended Profile Card */}
+            <Card className="bg-white rounded-[20px] p-6 shadow-sm w-full min-h-[500px]">
+              <div className="flex flex-col items-center text-center space-y-6">
+                <div className="w-20 h-20 bg-[hsl(var(--capybot-green))] rounded-full" data-testid="profile-avatar"></div>
                 <div>
-                  <div className="text-gray-800 text-base font-semibold" data-testid="text-profile-name">Capybara Name</div>
-                  <div className="text-gray-400 text-xs" data-testid="text-profile-level">Current Level</div>
-                </div>
-              </div>
-            </Card>
-            
-            {/* Stats Card */}
-            <Card className="bg-white rounded-[20px] p-4 shadow-sm w-full">
-              <div className="space-y-3">
-                <div className="text-center">
-                  <div className="text-[hsl(var(--capybot-orange))] text-xs font-medium mb-1">Current Balance:</div>
-                  <div className="text-gray-800 text-xl font-bold" data-testid="text-balance">${stats.balance}</div>
+                  <div className="text-gray-800 text-lg font-semibold" data-testid="text-profile-name">Capybara Name</div>
+                  <div className="text-gray-400 text-sm" data-testid="text-profile-level">Current Level</div>
                 </div>
                 
-                <div className="pt-2 border-t border-gray-100">
-                  <div className="text-[hsl(var(--capybot-orange))] text-xs font-medium mb-3 text-center">Baker Stats:</div>
-                  <div className="space-y-2">
+                <div className="w-full pt-4 border-t border-gray-100">
+                  <div className="text-[hsl(var(--capybot-orange))] text-sm font-medium mb-3">Current Balance:</div>
+                  <div className="text-gray-800 text-2xl font-bold mb-6" data-testid="text-balance">${stats.balance}</div>
+                </div>
+                
+                <div className="w-full pt-2 border-t border-gray-100">
+                  <div className="text-[hsl(var(--capybot-orange))] text-sm font-medium mb-4 text-center">Baker Stats:</div>
+                  <div className="space-y-4">
                     <div className="text-center">
-                      <div className="text-gray-400 text-xs">Reputation</div>
-                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-reputation">{stats.reputation}%</div>
+                      <div className="text-gray-400 text-sm">Reputation</div>
+                      <div className="text-gray-800 text-lg font-semibold" data-testid="text-reputation">{stats.reputation}%</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-gray-400 text-xs">Orders Today</div>
-                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-orders-today">{stats.ordersToday}</div>
+                      <div className="text-gray-400 text-sm">Orders Today</div>
+                      <div className="text-gray-800 text-lg font-semibold" data-testid="text-orders-today">{stats.ordersToday}</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-gray-400 text-xs">Perfect Pastries</div>
-                      <div className="text-gray-800 text-sm font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</div>
+                      <div className="text-gray-400 text-sm">Perfect Pastries</div>
+                      <div className="text-gray-800 text-lg font-semibold" data-testid="text-perfect-pastries">{stats.perfectPastries}</div>
                     </div>
                   </div>
                 </div>
