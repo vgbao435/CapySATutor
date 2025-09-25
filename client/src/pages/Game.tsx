@@ -202,7 +202,7 @@ export default function Game() {
             ) : (
               // STORE SUBPAGE CONTENT - With White Background
               <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-4xl">
-                <div className="space-y-12">
+                <div className="space-y-6">
                   {/* Level Up Title */}
                   <div className="text-center">
                     <div className="text-[#9CB88D] text-2xl font-bold" data-testid="text-level-up">
