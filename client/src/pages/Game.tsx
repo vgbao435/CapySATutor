@@ -127,19 +127,51 @@ export default function Game() {
                   </div>
                 </div>
                 
-                {/* Question Content Area */}
-                <Card className="bg-white rounded-[20px] p-12 shadow-sm w-full min-h-[400px] mb-16">
-                  <div className="flex items-center justify-center h-full">
-                    <div className="text-center space-y-6">
-                      <div className="text-gray-600 text-lg">Ready to start your bakery adventure?</div>
-                      <div className="text-gray-500 text-base">Click below to begin your first question!</div>
-                      <Button 
-                        className="bg-[hsl(var(--capybot-green))] hover:bg-[hsl(var(--capybot-green))]/90 text-white px-8 py-3 rounded-[20px]"
-                        data-testid="button-start-question"
-                      >
-                        Start Question
-                      </Button>
+                {/* Question and Answer Split Layout */}
+                <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full min-h-[400px] mb-16">
+                  <div className="flex h-full gap-8">
+                    
+                    {/* Left Side - Question Content */}
+                    <div className="flex-1 p-4" data-testid="question-content">
+                      <div className="h-full flex items-center justify-center">
+                        <div className="text-center space-y-4">
+                          <div className="text-gray-700 text-lg font-medium">
+                            What is the value of x in the equation 3x + 7 = 22?
+                          </div>
+                          <div className="text-gray-500 text-sm">
+                            Choose the correct answer from the options on the right.
+                          </div>
+                        </div>
+                      </div>
                     </div>
+                    
+                    {/* Right Side - 4 Scrollable Answer Choices */}
+                    <div className="flex-1 p-4" data-testid="answer-choices">
+                      <div className="h-full max-h-[320px] overflow-y-auto space-y-3">
+                        {[
+                          { id: 'A', text: 'x = 5' },
+                          { id: 'B', text: 'x = 3' },
+                          { id: 'C', text: 'x = 7' },
+                          { id: 'D', text: 'x = 15' }
+                        ].map((answer) => (
+                          <button
+                            key={answer.id}
+                            className="w-full p-4 text-left bg-gray-50 hover:bg-gray-100 rounded-[15px] border border-gray-200 transition-colors"
+                            data-testid={`answer-choice-${answer.id.toLowerCase()}`}
+                          >
+                            <div className="flex items-start gap-3">
+                              <div className="flex-shrink-0 w-8 h-8 bg-[hsl(var(--capybot-orange))] text-white rounded-full flex items-center justify-center font-medium text-sm">
+                                {answer.id}
+                              </div>
+                              <div className="text-gray-700 text-base leading-relaxed">
+                                {answer.text}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    
                   </div>
                 </Card>
                 
