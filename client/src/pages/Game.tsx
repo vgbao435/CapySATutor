@@ -210,31 +210,31 @@ export default function Game() {
                     </div>
                   </div>
                   
-                  {/* Two Buttons - Spread Across */}
+                  {/* Two Display Elements - Spread Across */}
                   <div className="flex items-center justify-between gap-8">
-                    <Button
-                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-gray-400 text-white"
-                      data-testid="button-increase-orders"
+                    <div
+                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-gray-400 text-white text-center"
+                      data-testid="element-increase-orders"
                     >
                       Increase Orders
-                    </Button>
+                    </div>
                     
-                    <Button
-                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-[#F5F2E8] text-[#FF8B6B]"
-                      data-testid="button-increase-rewinds"
+                    <div
+                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-[#F5F2E8] text-[#FF8B6B] text-center"
+                      data-testid="element-increase-rewinds"
                     >
                       Increase Rewinds
-                    </Button>
+                    </div>
                   </div>
                   
-                  {/* Shop Button */}
+                  {/* Shop Display Element */}
                   <div className="text-center">
-                    <Button
-                      className="rounded-[25px] px-16 py-4 text-xl font-bold bg-[#9CB88D] text-white hover:bg-[#9CB88D]/90"
-                      data-testid="button-shop"
+                    <div
+                      className="inline-block rounded-[25px] px-16 py-4 text-xl font-bold bg-[#9CB88D] text-white"
+                      data-testid="element-shop"
                     >
                       Shop
-                    </Button>
+                    </div>
                   </div>
                   
                   {/* Bottom Options */}
