@@ -83,7 +83,7 @@ export default function Game() {
 
           {/* Main Content - Center Focus */}
           <div className="flex-1 min-w-0 flex flex-col items-center justify-start pt-12 px-4">
-            <h1 className="text-[hsl(var(--capybot-orange))] text-6xl font-bold mb-12 lg:text-4xl lg:mb-8" data-testid="text-welcome-title">
+            <h1 className="text-[hsl(var(--capybot-orange))] text-7xl font-bold mb-12 lg:text-5xl lg:mb-8 max-w-5xl" data-testid="text-welcome-title">
               Welcome to Capybara Bakery!
             </h1>
             
@@ -252,7 +252,7 @@ export default function Game() {
           </div>
 
           {/* Compact Right Profile Section */}
-          <div className="flex flex-col items-center pt-12 space-y-4 w-[200px] flex-shrink-0">
+          <div className="flex flex-col items-center pt-12 space-y-4 w-[200px] min-w-[200px] max-w-[200px] flex-shrink-0">
             {/* Profile Card */}
             <Card className="bg-white rounded-[20px] p-4 shadow-sm w-full">
               <div className="flex flex-col items-center text-center space-y-3">
