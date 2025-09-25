@@ -200,42 +200,57 @@ export default function Game() {
                 </div>
               </div>
             ) : (
-              // STORE SUBPAGE CONTENT
-              <div className="w-full max-w-4xl space-y-12">
-                {/* Level Up Title */}
-                <div className="text-center">
-                  <div className="text-[#9CB88D] text-2xl font-bold" data-testid="text-level-up">
-                    Level Up
+              // STORE SUBPAGE CONTENT - With White Background
+              <Card className="bg-white rounded-[20px] p-8 shadow-sm w-full max-w-4xl">
+                <div className="space-y-12">
+                  {/* Level Up Title */}
+                  <div className="text-center">
+                    <div className="text-[#9CB88D] text-2xl font-bold" data-testid="text-level-up">
+                      Level Up
+                    </div>
+                  </div>
+                  
+                  {/* Two Buttons - Spread Across */}
+                  <div className="flex items-center justify-between gap-8">
+                    <Button
+                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-gray-400 text-white"
+                      data-testid="button-increase-orders"
+                    >
+                      Increase Orders
+                    </Button>
+                    
+                    <Button
+                      className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-[#F5F2E8] text-[#FF8B6B]"
+                      data-testid="button-increase-rewinds"
+                    >
+                      Increase Rewinds
+                    </Button>
+                  </div>
+                  
+                  {/* Shop Button */}
+                  <div className="text-center">
+                    <Button
+                      className="rounded-[25px] px-16 py-4 text-xl font-bold bg-[#9CB88D] text-white hover:bg-[#9CB88D]/90"
+                      data-testid="button-shop"
+                    >
+                      Shop
+                    </Button>
+                  </div>
+                  
+                  {/* Bottom Options */}
+                  <div className="flex justify-between items-center gap-8 pt-6 border-t border-gray-200">
+                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-chef-attire">
+                      Chef Attire
+                    </button>
+                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-days-off">
+                      Days Off
+                    </button>
+                    <button className="text-[#FF8B6B] text-base font-medium hover:underline" data-testid="button-boosts">
+                      Boosts
+                    </button>
                   </div>
                 </div>
-                
-                {/* Two Buttons - Spread Across */}
-                <div className="flex items-center justify-between gap-8">
-                  <Button
-                    className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-gray-400 text-white"
-                    data-testid="button-increase-orders"
-                  >
-                    Increase Orders
-                  </Button>
-                  
-                  <Button
-                    className="rounded-[25px] px-12 py-4 text-lg font-semibold bg-[#F5F2E8] text-[#FF8B6B]"
-                    data-testid="button-increase-rewinds"
-                  >
-                    Increase Rewinds
-                  </Button>
-                </div>
-                
-                {/* Shop Button */}
-                <div className="text-center">
-                  <Button
-                    className="rounded-[25px] px-16 py-4 text-xl font-bold bg-[#9CB88D] text-white hover:bg-[#9CB88D]/90"
-                    data-testid="button-shop"
-                  >
-                    Shop
-                  </Button>
-                </div>
-              </div>
+              </Card>
             )}
           </div>
 
