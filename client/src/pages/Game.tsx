@@ -87,15 +87,15 @@ export default function Game() {
               Welcome to Capybara Bakery!
             </h1>
             
-            {/* Play and Store Buttons - Same Line with White Backgrounds */}
+            {/* Play and Store Buttons - Active has Orange Background */}
             <div className="flex items-center gap-8 mb-12">
               <Button
                 onClick={handlePlay}
                 size="lg"
-                className={`rounded-[25px] px-16 py-4 text-xl font-semibold bg-white lg:px-12 lg:py-3 lg:text-lg ${
+                className={`rounded-[25px] px-16 py-4 text-xl font-semibold lg:px-12 lg:py-3 lg:text-lg ${
                   currentView === 'play' 
-                    ? 'text-[hsl(var(--capybot-orange))] border-2 border-[hsl(var(--capybot-orange))]' 
-                    : 'text-gray-600 border-2 border-gray-300'
+                    ? 'bg-[hsl(var(--capybot-orange))] text-white border-none' 
+                    : 'bg-transparent text-[hsl(var(--capybot-orange))] border-none'
                 }`}
                 data-testid={currentView === 'play' ? "button-play-active" : "button-play-link"}
               >
@@ -105,10 +105,10 @@ export default function Game() {
               <Button
                 onClick={handleStore}
                 size="lg"
-                className={`rounded-[25px] px-16 py-4 text-xl font-semibold bg-white lg:px-12 lg:py-3 lg:text-lg ${
+                className={`rounded-[25px] px-16 py-4 text-xl font-semibold lg:px-12 lg:py-3 lg:text-lg ${
                   currentView === 'store' 
-                    ? 'text-[hsl(var(--capybot-orange))] border-2 border-[hsl(var(--capybot-orange))]' 
-                    : 'text-gray-600 border-2 border-gray-300'
+                    ? 'bg-[hsl(var(--capybot-orange))] text-white border-none' 
+                    : 'bg-transparent text-[hsl(var(--capybot-orange))] border-none'
                 }`}
                 data-testid={currentView === 'store' ? "button-store-active" : "button-store-link"}
               >
