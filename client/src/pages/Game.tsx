@@ -238,7 +238,7 @@ export default function Game() {
                   </div>
                   
                   {/* Bottom Choosable Sections - Evenly Distributed */}
-                  <div className="flex justify-between items-center gap-4 pt-6 border-t border-gray-200">
+                  <div className="flex justify-between items-center gap-4 pt-3">
                     <button 
                       className="flex-1 py-16 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
                       data-testid="section-chef-attire"
