@@ -230,7 +230,7 @@ export default function Game() {
                   {/* Shop Display Element */}
                   <div className="text-center">
                     <div
-                      className="inline-block rounded-[25px] px-16 py-4 text-xl font-bold bg-white text-[#9CB88D]"
+                      className="inline-block rounded-[25px] px-16 py-4 text-2xl font-bold bg-white text-[#9CB88D]"
                       data-testid="element-shop"
                     >
                       Shop
