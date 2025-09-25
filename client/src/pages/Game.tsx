@@ -176,16 +176,16 @@ export default function Game() {
                   </div>
                 </Card>
                 
-                {/* Layer Progress */}
+                {/* Layer Progress - Full Width Distribution */}
                 <div className="bg-white rounded-[20px] p-8 shadow-sm">
-                  <div className="flex items-center justify-center gap-8 lg:gap-4">
+                  <div className="flex items-center justify-between">
                     {layers.map((layer) => (
-                      <div key={layer.id} className="flex flex-col items-center gap-2">
+                      <div key={layer.id} className="flex flex-col items-center gap-3">
                         <div 
-                          className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-medium ${
+                          className={`w-16 h-16 rounded-full flex items-center justify-center text-white font-semibold text-lg ${
                             layer.status === 'active' 
-                              ? 'bg-[hsl(var(--capybot-orange))]' 
-                              : 'bg-[hsl(var(--capybot-orange))]/60'
+                              ? 'bg-[#FF8B6B]' 
+                              : 'bg-[#F5DEB3]'
                           }`}
                           data-testid={`layer-${layer.id}`}
                         >
