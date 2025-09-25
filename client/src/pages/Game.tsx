@@ -240,19 +240,19 @@ export default function Game() {
                   {/* Bottom Choosable Sections - Evenly Distributed */}
                   <div className="flex justify-between items-center gap-4 pt-6 border-t border-gray-200">
                     <button 
-                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      className="flex-1 py-16 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
                       data-testid="section-chef-attire"
                     >
                       Chef Attire
                     </button>
                     <button 
-                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      className="flex-1 py-16 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
                       data-testid="section-days-off"
                     >
                       Days Off
                     </button>
                     <button 
-                      className="flex-1 py-8 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
+                      className="flex-1 py-16 text-center bg-[#F5F2E8] text-[#FF8B6B] text-lg font-medium rounded-[15px] hover:bg-[#F5F2E8]/80 transition-colors"
                       data-testid="section-boosts"
                     >
                       Boosts
