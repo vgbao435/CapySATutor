@@ -22,7 +22,7 @@ The backend follows a REST API architecture with Express.js:
 
 - **Express Server**: Handles HTTP requests with middleware for JSON parsing, logging, and error handling
 - **API Design**: RESTful endpoints for question analysis, user data, and progress tracking
-- **AI Integration**: Integrates with OpenAI GPT-5 for SAT question analysis with structured JSON responses
+- **AI Integration**: Integrates with Google Gemini AI (gemini-2.5-flash) for SAT question analysis with structured JSON responses and comprehensive tutoring methodology
 - **Error Handling**: Centralized error handling with appropriate HTTP status codes
 
 ## Data Storage
@@ -50,8 +50,9 @@ The application implements a comprehensive design system inspired by educational
 # External Dependencies
 
 ## AI Services
-- **OpenAI API**: GPT-5 model for SAT question analysis and educational content generation
-- **API Configuration**: Structured prompts for consistent question analysis responses
+- **Google Gemini API**: gemini-2.5-flash model for SAT question analysis and educational content generation
+- **API Configuration**: Comprehensive SAT tutoring system prompt with subject-specific strategies (Reading, Vocabulary, Writing/Grammar, Math)
+- **Structured Output**: JSON schema-based responses for consistent analysis format
 
 ## Database Services
 - **PostgreSQL**: Primary database for persistent data storage
