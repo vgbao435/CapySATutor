@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { analyzeSATQuestion } from "./openai";
+import { analyzeSATQuestion } from "./gemini";
 import { insertQuestionSchema, QuestionAnalysisResponse } from "@shared/schema";
 import { z } from "zod";
 
